@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكينة | SAKINA BOT ✨ - رفيقك إلى الطمأنينة</title>
+<meta name="description" content="بوت سكينة على تيليجرام: القرآن الكريم، الأذكار، السبحة، مواقيت الصلاة، اتجاه القبلة وأكثر.">
+<meta property="og:title" content="سكينة | SAKINA BOT ✨">
+<meta property="og:description" content="سكينة.. ذكرٌ يطمئن قلبك. القرآن والأذكار والسبحة ومواقيت الصلاة في بوت واحد.">
+<meta name="theme-color" content="#06110c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23071a12'/%3E%3Cpath d='M40 14a18 18 0 1 0 0 36 14 14 0 1 1 0-36z' fill='%23e5c15d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06110c;--bg2:#0b1f16;--green:#1f7a53;--green2:#2f9e6d;--gold:#e5c15d;--gold2:#b8913a;--text:#f1ede0;--muted:#a9b8ad;--glass:rgba(255,255,255,.06);--line:rgba(229,193,93,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;
+background-image:radial-gradient(1200px 600px at 80% -10%,rgba(47,158,109,.25),transparent 60%),radial-gradient(900px 500px at 0% 30%,rgba(229,193,93,.08),transparent 60%),radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 120px 90px,#fff6,transparent),radial-gradient(1px 1px at 200px 20px,#e5c15daa,transparent);background-size:auto,auto,240px 140px,240px 140px,240px 140px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px}
+header{position:sticky;top:0;z-index:50;background:rgba(6,17,12,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.logo small{color:var(--gold);font-size:.7rem;display:block;letter-spacing:.12em;margin-top:-6px}
+nav.links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav.links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-size:.92rem;white-space:nowrap;transition:.25s}
+nav.links a:hover{color:var(--gold);background:var(--glass)}
+.lang{border:1px solid var(--line);background:var(--glass);color:var(--gold);border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);transition:.25s;min-height:46px}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405;border:0;box-shadow:0 8px 28px rgba(229,193,93,.25)}
+.btn.ghost{background:var(--glass);color:var(--text)}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:.9rem;border-radius:10px}
+section{padding:72px 0;scroll-margin-top:64px}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--gold);text-align:center;font-weight:800}
+.sub{text-align:center;color:var(--muted);margin:6px 0 34px}
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.2;font-weight:800;background:linear-gradient(135deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.1rem;margin:16px 0 26px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.phone{margin:auto;width:min(270px,80%);aspect-ratio:9/17;border-radius:36px;border:3px solid #2b3d33;background:linear-gradient(180deg,#0d2a1d,#06110c);padding:26px 16px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(229,193,93,.12);animation:float 6s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:70px;height:6px;border-radius:9px;background:#2b3d33}
+.phone .av{width:84px;height:84px;margin:18px auto 8px;border-radius:50%;background:#071a12;border:2px solid var(--gold);display:grid;place-items:center}
+.phone .av svg{width:52px}
+.phone .nm{text-align:center;font-weight:800}
+.bubble{background:rgba(47,158,109,.28);border:1px solid rgba(47,158,109,.5);border-radius:14px;padding:12px;margin-top:18px;font-size:.88rem}
+.phone .st{margin:14px auto 0;display:block;width:100%;padding:9px;border-radius:10px;background:var(--green);color:#fff;text-align:center;font-weight:700;font-size:.9rem}
+@keyframes float{50%{transform:translateY(-12px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{padding:22px;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card .ic{font-size:1.8rem;margin-bottom:8px}
+.card h3{color:var(--gold);font-size:1.1rem}
+.card p{color:var(--muted);font-size:.93rem}
+.soon{opacity:.75}
+.soon b{font-size:.72rem;background:var(--gold);color:#1a1405;border-radius:20px;padding:1px 9px;margin-inline-start:6px;vertical-align:middle}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.tab{padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--muted);font:inherit;cursor:pointer;min-height:42px}
+.tab.on{background:var(--gold);color:#1a1405;font-weight:700}
+.panel{padding:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input,select{font:inherit;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px;max-width:100%}
+input{flex:1;min-width:140px}
+select{flex:1;min-width:160px}
+.surahs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-height:520px;overflow:auto;padding:2px}
+.sur{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07)}
+.sur .n{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:.85rem}
+.sur .t{flex:1;min-width:0}
+.sur .t b{display:block;font-family:Amiri,serif;font-size:1.15rem}
+.sur .t small{color:var(--muted)}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--gold);cursor:pointer;font-size:1rem;flex:none}
+.ibtn:hover{background:var(--gold);color:#111}
+.player{position:sticky;bottom:10px;margin-top:14px;padding:12px;display:none}
+.player.on{display:block}
+.player audio{width:100%}
+#aBody{max-height:75vh;overflow:auto}
+.zikr{padding:18px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);margin-bottom:12px}
+.zikr .tx{font-family:Amiri,serif;font-size:1.3rem;line-height:2.1}
+.zikr .tr{color:var(--muted);font-size:.88rem;margin-top:6px}
+.zikr .ft{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.cnt{font-weight:800;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.done{border-color:var(--green2);background:rgba(47,158,109,.15)}
+.tasbih{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.ring{width:min(250px,70vw);aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.08) 0);position:relative;transition:transform .1s}
+.ring:active{transform:scale(.96)}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--bg2)}
+.ring div{position:relative;text-align:center}
+.ring .big{font-size:3.4rem;font-weight:800;color:var(--gold);line-height:1}
+.stats{display:grid;gap:10px}
+.stat{padding:14px 18px;display:flex;justify-content:space-between;border-radius:14px}
+.stat b{color:var(--gold);font-size:1.3rem}
+.ayah{font-family:Amiri,serif;font-size:1.6rem;line-height:2.2;text-align:center}
+.ref{color:var(--muted);text-align:center;margin-top:6px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:420px;overflow:auto}
+.nm1{padding:14px;text-align:center;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07)}
+.nm1 b{font-family:Amiri,serif;font-size:1.4rem;color:var(--gold);display:block}
+.nm1 small{color:var(--muted)}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+.time{padding:14px;text-align:center;border-radius:14px;background:rgba(0,0,0,.25)}
+.time b{display:block;color:var(--gold);font-size:1.2rem}
+.compass{width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);margin:14px auto;position:relative;display:grid;place-items:center}
+.compass i{position:absolute;width:4px;height:60px;background:linear-gradient(var(--gold),transparent);bottom:50%;left:calc(50% - 2px);transform-origin:bottom center;border-radius:4px}
+.compass span{position:absolute;top:4px;color:var(--muted);font-size:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.msg{color:var(--muted);text-align:center;padding:16px}
+.err{color:#ffb4a8}
+details{padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--gold)}
+details p{color:var(--muted);margin-top:8px}
+.doc h3{color:var(--gold);margin:14px 0 4px}
+.doc p,.doc li{color:var(--muted)}
+.doc ul{padding-inline-start:20px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted)}
+footer .tag{color:var(--gold);font-weight:700;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:none;padding:14px;overflow:auto}
+.modal.on{display:block}
+.modal .box{max-width:760px;margin:20px auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px}
+.modal .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg2);padding-bottom:10px}
+.vs{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.vs p{font-family:Amiri,serif;font-size:1.45rem;line-height:2.1}
+.vs .en{font-family:'Tajawal',sans-serif;font-size:.9rem;color:var(--muted);direction:ltr}
+.vs .no{color:var(--gold);font-size:.8rem;flex:none;min-width:26px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.surahs{grid-template-columns:1fr}.sur{gap:8px;padding:10px}.ibtn{width:36px;height:36px}.sur .t b{font-size:1.05rem}.hero-grid,.tasbih,.two{grid-template-columns:1fr}.phone{order:-1;width:min(220px,60%)}nav.links{display:none}.nav{justify-content:space-between}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#home"><svg viewBox="0 0 64 64"><path d="M40 10a22 22 0 1 0 0 44 17 17 0 1 1 0-44z" fill="#e5c15d"/><circle cx="46" cy="18" r="2.4" fill="#e5c15d"/></svg><span>سكينة<small>SAKINA BOT ✨</small></span></a>
+  <nav class="links">
+    <a href="#home" data-i="n_home">الرئيسية</a><a href="#features" data-i="n_feat">المميزات</a><a href="#quran" data-i="n_quran">القرآن</a><a href="#azkar" data-i="n_azkar">الأذكار</a><a href="#tasbih" data-i="n_tasbih">السبحة</a><a href="#more" data-i="n_more">المزيد</a><a href="#about" data-i="n_about">عن البوت</a><a href="#faq" data-i="n_faq">الأسئلة</a><a href="#contact" data-i="n_contact">تواصل</a>
+  </nav>
+  <button class="lang" id="langBtn" type="button">EN</button>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div class="reveal">
+    <h1 data-i="h1">سكينة.. رفيقك إلى الطمأنينة</h1>
+    <p data-i="h1p">اجعل يومك عامراً بذكر الله، وتلاوة القرآن، والأذكار اليومية.</p>
+    <div class="cta">
+      <a class="btn gold" data-bot href="#" target="_blank" rel="noopener">✈️ <span data-i="start">ابدأ الآن على تيليجرام</span></a>
+      <a class="btn ghost" href="#features" data-i="discover">اكتشف المميزات</a>
+    </div>
+  </div>
+  <div class="phone reveal"><div class="av"><svg viewBox="0 0 64 64"><path d="M40 10a22 22 0 1 0 0 44 17 17 0 1 1 0-44z" fill="#e5c15d"/></svg></div><div class="nm">سكينة | SAKINA BOT ✨</div><div class="bubble">مرحباً بك في سكينة 🌿<br>دعنا نبدأ رحلتنا معاً نحو الطمأنينة.</div><a class="st" dir="ltr" data-bot href="#" target="_blank" rel="noopener">/start</a></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2 data-i="feat_t">مميزات البوت</h2><p class="sub" data-i="feat_s">كل ما تحتاجه في مكان واحد</p>
+  <div class="grid">
+    <a class="glass card reveal" href="#quran"><div class="ic">📖</div><h3 data-i="f1">القرآن الكريم</h3><p data-i="f1d">قراءة وتلاوة السور مع اختيار القارئ.</p></a>
+    <a class="glass card reveal" href="#azkar"><div class="ic">🤲</div><h3 data-i="f2">الأذكار اليومية</h3><p data-i="f2d">أذكار الصباح والمساء والنوم والاستيقاظ وبعد الصلاة من حصن المسلم.</p></a>
+    <a class="glass card reveal" href="#tasbih"><div class="ic">📿</div><h3 data-i="f3">السبحة الإلكترونية</h3><p data-i="f3d">عداد تسبيح محفوظ على جهازك مع إحصائيات يومية وأسبوعية.</p></a>
+    <a class="glass card reveal" href="#more"><div class="ic">⭐</div><h3 data-i="f4">آية اليوم</h3><p data-i="f4d">آية عشوائية مع التلاوة.</p></a>
+    <a class="glass card reveal" href="#more"><div class="ic">✨</div><h3 data-i="f5">أسماء الله الحسنى</h3><p data-i="f5d">التسعة والتسعون اسماً مع المعنى.</p></a>
+    <a class="glass card reveal" href="#more"><div class="ic">🕋</div><h3 data-i="f6">اتجاه القبلة ومواقيت الصلاة</h3><p data-i="f6d">حسب موقعك أو مدينتك.</p></a>
+    <a class="glass card reveal" href="#more"><div class="ic">🌙</div><h3 data-i="f7">ختمة القرآن</h3><p data-i="f7d">تابع تقدمك في الختمة سورة بسورة.</p></a>
+    <div class="glass card reveal soon"><div class="ic">❓</div><h3><span data-i="f8">المسابقة الإسلامية</span><b data-i="soon">قريباً</b></h3><p data-i="f8d">متوفرة داخل البوت.</p></div>
+    <div class="glass card reveal soon"><div class="ic">📚</div><h3><span data-i="f9">قصص الأنبياء</span><b data-i="soon2">قريباً</b></h3><p data-i="f9d">متوفرة داخل البوت.</p></div>
+  </div>
+</div></section>
+
+<section id="quran"><div class="wrap">
+  <h2 data-i="q_t">القرآن الكريم</h2><p class="sub" data-i="q_s">اقرأ، واستمع، وتدبّر</p>
+  <div class="glass panel reveal">
+    <div class="row"><input id="sq" type="search" placeholder="ابحث عن سورة..." data-ph="q_search"><select id="reciter" aria-label="القارئ"></select></div>
+    <div id="surahs" class="surahs"><div class="msg" data-i="loading">جارٍ التحميل...</div></div>
+    <div class="glass player" id="player"><div id="np" style="margin-bottom:6px;color:var(--gold)"></div><audio id="aud" controls></audio></div>
+  </div>
+</div></section>
+
+<section id="azkar"><div class="wrap">
+  <h2 data-i="a_t">الأذكار</h2><p class="sub" data-i="a_s">من حصن المسلم - اضغط على الذكر لتعدّ التكرار</p>
+  <div class="tabs" id="aTabs"></div>
+  <div class="glass panel reveal" id="aBody"><div class="msg" data-i="loading">جارٍ التحميل...</div></div>
+</div></section>
+
+<section id="tasbih"><div class="wrap">
+  <h2 data-i="t_t">السبحة الإلكترونية</h2><p class="sub" data-i="t_s">يُحفظ عدّك على جهازك فقط</p>
+  <div class="glass panel tasbih reveal">
+    <div>
+      <div class="row" style="justify-content:center"><select id="phrase" aria-label="الذكر"></select><input id="goal" type="number" min="1" value="33" style="max-width:100px" aria-label="goal"></div>
+      <div class="ring" id="ring" role="button" tabindex="0" aria-label="تسبيح" style="--p:0"><div><div id="phr" style="font-family:Amiri,serif;font-size:1.2rem"></div><div class="big" id="cur">0</div></div></div>
+      <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost sm" id="rst" type="button" data-i="reset">إعادة الضبط</button></div>
+    </div>
+    <div class="stats">
+      <div class="glass stat"><span data-i="today">عدد اليوم</span><b id="sToday">0</b></div>
+      <div class="glass stat"><span data-i="week">آخر 7 أيام</span><b id="sWeek">0</b></div>
+      <div class="glass stat"><span data-i="total">المجموع الكلي</span><b id="sTotal">0</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <h2 data-i="m_t">المزيد من سكينة</h2><p class="sub" data-i="m_s">بيانات حية من واجهات مجانية</p>
+  <div class="two">
+    <div class="glass panel reveal"><h3 style="color:var(--gold);text-align:center" data-i="f4">آية اليوم</h3><div id="ayahBox"><div class="msg" data-i="loading">جارٍ التحميل...</div></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost sm" id="newAyah" type="button" data-i="another">آية أخرى</button></div></div>
+    <div class="glass panel reveal"><h3 style="color:var(--gold);text-align:center" data-i="pt">مواقيت الصلاة</h3>
+      <div class="row" style="margin-top:10px"><input id="city" value="Cairo" aria-label="city"><input id="country" value="Egypt" aria-label="country"><button class="btn gold sm" id="goTimes" type="button" data-i="show">عرض</button></div>
+      <div id="hijri" class="ref"></div><div id="times" class="times"></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="glass panel reveal"><h3 style="color:var(--gold);text-align:center" data-i="qibla">اتجاه القبلة</h3>
+      <div class="compass"><span>N</span><i id="needle" style="transform:rotate(0deg)"></i></div>
+      <div id="qiblaTx" class="ref" data-i="qibla_h">اضغط الزر لتحديد موقعك.</div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold sm" id="goQibla" type="button" data-i="locate">حدّد موقعي</button></div></div>
+    <div class="glass panel reveal"><h3 style="color:var(--gold);text-align:center" data-i="khatma">ختمة القرآن</h3>
+      <div class="ref" id="khTx"></div>
+      <div style="height:10px;border-radius:9px;background:rgba(255,255,255,.1);margin:10px 0;overflow:hidden"><div id="khBar" style="height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold))"></div></div>
+      <div class="ref" data-i="kh_h">علّم السورة كمقروءة من قائمة القرآن (زر ✓).</div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" id="khRst" type="button" data-i="reset">إعادة الضبط</button></div></div>
+  </div>
+  <div class="glass panel reveal" style="margin-top:16px"><h3 style="color:var(--gold);text-align:center" data-i="f5">أسماء الله الحسنى</h3><div id="names" class="names" style="margin-top:12px"><div class="msg" data-i="loading">جارٍ التحميل...</div></div></div>
+</div></section>
+
+<section id="about"><div class="wrap doc">
+  <h2 data-i="ab_t">عن بوت سكينة</h2>
+  <div class="glass panel reveal" style="margin-top:20px">
+    <p data-i="ab_p">سكينة مشروع إسلامي يهدف إلى نشر الخير والطمأنينة من خلال بوت على تيليجرام يضم الأذكار والقرآن الكريم والسبحة ومواقيت الصلاة وغيرها.</p>
+    <h3 data-i="ab_g">أهدافنا</h3>
+    <ul><li data-i="ab_1">تسهيل الوصول إلى الأذكار والقرآن في أي وقت.</li><li data-i="ab_2">الدعوة إلى المداومة على ذكر الله بأسلوب بسيط.</li><li data-i="ab_3">خدمة مجانية بدون إعلانات مزعجة.</li></ul>
+    <h3 data-i="ab_w">رسالة ترحيبية</h3><p data-i="ab_wp">مرحباً بك في سكينة، دعنا نبدأ رحلتنا معاً نحو الطمأنينة. ألا بذكر الله تطمئن القلوب.</p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 data-i="faq_t">الأسئلة الشائعة</h2><div style="height:22px"></div>
+  <details class="glass"><summary data-i="q1">كيف أبدأ استخدام البوت؟</summary><p data-i="a1">اضغط زر «ابدأ الآن على تيليجرام» ثم اضغط Start.</p></details>
+  <details class="glass"><summary data-i="q2">هل البوت مجاني؟</summary><p data-i="a2">نعم، البوت والموقع مجانيان.</p></details>
+  <details class="glass"><summary data-i="q3">هل يحفظ الموقع بياناتي؟</summary><p data-i="a3">عدّاد السبحة والختمة يُحفظان على جهازك فقط داخل المتصفح، ولا يُرسلان لأي خادم.</p></details>
+  <details class="glass"><summary data-i="q4">من أين تأتي النصوص والتلاوات؟</summary><p data-i="a4">من واجهات مجانية مفتوحة: Al-Quran Cloud وMP3Quran وحصن المسلم وAlAdhan.</p></details>
+</div></section>
+
+<section id="legal"><div class="wrap doc">
+  <details class="glass"><summary data-i="pr">سياسة الخصوصية</summary><p data-i="prp">هذا الموقع لا يجمع بيانات شخصية ولا يستخدم حسابات. تُحفظ تفضيلاتك (السبحة، الأذكار، الختمة) في متصفحك فقط. عند طلب موقعك للقبلة يُستخدم الموقع داخل جهازك لحساب الاتجاه ولا يُخزَّن. التعامل مع البوت نفسه يخضع لسياسة تيليجرام.</p></details>
+  <details class="glass"><summary data-i="tm">شروط الاستخدام</summary><p data-i="tmp">الموقع والبوت مقدمان مجاناً للاستفادة الشخصية. نبذل الجهد في دقة المحتوى المأخوذ من مصادر مفتوحة، ولا نضمن توفرها دائماً. يُرجى الرجوع لأهل العلم في الأحكام الشرعية.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 data-i="c_t">تواصل معنا</h2><p class="sub" data-i="c_s">نحن هنا دائماً لخدمتكم</p>
+  <div class="grid">
+    <a class="glass card" data-bot href="#" target="_blank" rel="noopener"><div class="ic">🤖</div><h3 data-i="c_bot">البوت</h3><p id="botH"></p></a>
+    <a class="glass card" data-ch href="#" target="_blank" rel="noopener"><div class="ic">📢</div><h3 data-i="c_ch">القناة</h3><p id="chH"></p></a>
+    <a class="glass card" data-dev href="#" target="_blank" rel="noopener"><div class="ic">💬</div><h3 data-i="c_dev">المطوّر</h3><p id="devH"></p></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="tag" data-i="tag">سكينة.. ذكرٌ يطمئن قلبك.</div><div>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div><div style="margin-top:8px;font-size:.85rem">SAKINA BOT ✨ · <span id="yr"></span></div></div></footer>
+
+<div class="modal" id="modal"><div class="box"><div class="hd"><h3 id="mTitle" style="color:var(--gold)"></h3><button class="ibtn" id="mClose" type="button" aria-label="close">✕</button></div><div id="mBody"></div></div></div>
+
+<script>
+/* ========= الإعدادات: غيّر الروابط من هنا فقط ========= */
+const CONFIG = {
+  BOT_URL: "https://t.me/Sakina_OfficialBot",
+  CHANNEL_URL: "https://t.me/Sakina_Official_Channel",
+  DEV_URL: "https://t.me/elite_fx_editor",
+  DEFAULT_RECITER_NAME: "مشاري العفاسي"
+};
+/* واجهات مجانية بدون مفتاح */
+const API = {
+  quran: "https://api.alquran.cloud/v1",
+  reciters: "https://www.mp3quran.net/api/v3/reciters?language=ar",
+  hisn: "https://www.hisnmuslim.com/api/ar/",
+  aladhan: "https://api.aladhan.com/v1"
+};
+
+const I18N = {
+ ar:{n_home:"الرئيسية",n_feat:"المميزات",n_quran:"القرآن",n_azkar:"الأذكار",n_tasbih:"السبحة",n_more:"المزيد",n_about:"عن البوت",n_faq:"الأسئلة",n_contact:"تواصل",h1:"سكينة.. رفيقك إلى الطمأنينة",h1p:"اجعل يومك عامراً بذكر الله، وتلاوة القرآن، والأذكار اليومية.",start:"ابدأ الآن على تيليجرام",discover:"اكتشف المميزات",feat_t:"مميزات البوت",feat_s:"كل ما تحتاجه في مكان واحد",f1:"القرآن الكريم",f1d:"قراءة وتلاوة السور مع اختيار القارئ.",f2:"الأذكار اليومية",f2d:"أذكار الصباح والمساء والنوم والاستيقاظ وبعد الصلاة من حصن المسلم.",f3:"السبحة الإلكترونية",f3d:"عداد تسبيح محفوظ على جهازك مع إحصائيات يومية وأسبوعية.",f4:"آية اليوم",f4d:"آية عشوائية مع التلاوة.",f5:"أسماء الله الحسنى",f5d:"التسعة والتسعون اسماً مع المعنى.",f6:"اتجاه القبلة ومواقيت الصلاة",f6d:"حسب موقعك أو مدينتك.",f7:"ختمة القرآن",f7d:"تابع تقدمك في الختمة سورة بسورة.",f8:"المسابقة الإسلامية",f8d:"متوفرة داخل البوت.",f9:"قصص الأنبياء",f9d:"متوفرة داخل البوت.",soon:"قريباً",soon2:"قريباً",q_t:"القرآن الكريم",q_s:"اقرأ، واستمع، وتدبّر",q_search:"ابحث عن سورة...",loading:"جارٍ التحميل...",a_t:"الأذكار",a_s:"من حصن المسلم - اضغط على الذكر لتعدّ التكرار",t_t:"السبحة الإلكترونية",t_s:"يُحفظ عدّك على جهازك فقط",reset:"إعادة الضبط",today:"عدد اليوم",week:"آخر 7 أيام",total:"المجموع الكلي",m_t:"المزيد من سكينة",m_s:"بيانات حية من واجهات مجانية",another:"آية أخرى",pt:"مواقيت الصلاة",show:"عرض",qibla:"اتجاه القبلة",qibla_h:"اضغط الزر لتحديد موقعك.",locate:"حدّد موقعي",khatma:"ختمة القرآن",kh_h:"علّم السورة كمقروءة من قائمة القرآن (زر ✓).",ab_t:"عن بوت سكينة",ab_p:"سكينة مشروع إسلامي يهدف إلى نشر الخير والطمأنينة من خلال بوت على تيليجرام يضم الأذكار والقرآن الكريم والسبحة ومواقيت الصلاة وغيرها.",ab_g:"أهدافنا",ab_1:"تسهيل الوصول إلى الأذكار والقرآن في أي وقت.",ab_2:"الدعوة إلى المداومة على ذكر الله بأسلوب بسيط.",ab_3:"خدمة مجانية بدون إعلانات مزعجة.",ab_w:"رسالة ترحيبية",ab_wp:"مرحباً بك في سكينة، دعنا نبدأ رحلتنا معاً نحو الطمأنينة. ألا بذكر الله تطمئن القلوب.",faq_t:"الأسئلة الشائعة",q1:"كيف أبدأ استخدام البوت؟",a1:"اضغط زر «ابدأ الآن على تيليجرام» ثم اضغط Start.",q2:"هل البوت مجاني؟",a2:"نعم، البوت والموقع مجانيان.",q3:"هل يحفظ الموقع بياناتي؟",a3:"عدّاد السبحة والختمة يُحفظان على جهازك فقط داخل المتصفح، ولا يُرسلان لأي خادم.",q4:"من أين تأتي النصوص والتلاوات؟",a4:"من واجهات مجانية مفتوحة: Al-Quran Cloud وMP3Quran وحصن المسلم وAlAdhan.",pr:"سياسة الخصوصية",prp:"هذا الموقع لا يجمع بيانات شخصية ولا يستخدم حسابات. تُحفظ تفضيلاتك (السبحة، الأذكار، الختمة) في متصفحك فقط. عند طلب موقعك للقبلة يُستخدم الموقع داخل جهازك لحساب الاتجاه ولا يُخزَّن. التعامل مع البوت نفسه يخضع لسياسة تيليجرام.",tm:"شروط الاستخدام",tmp:"الموقع والبوت مقدمان مجاناً للاستفادة الشخصية. نبذل الجهد في دقة المحتوى المأخوذ من مصادر مفتوحة، ولا نضمن توفرها دائماً. يُرجى الرجوع لأهل العلم في الأحكام الشرعية.",c_t:"تواصل معنا",c_s:"نحن هنا دائماً لخدمتكم",c_bot:"البوت",c_ch:"القناة",c_dev:"المطوّر",tag:"سكينة.. ذكرٌ يطمئن قلبك."},
+ en:{n_home:"Home",n_feat:"Features",n_quran:"Quran",n_azkar:"Azkar",n_tasbih:"Tasbih",n_more:"More",n_about:"About",n_faq:"FAQ",n_contact:"Contact",h1:"Sakina.. your companion to tranquility",h1p:"Fill your day with remembrance of God, Quran recitation and daily azkar.",start:"Start on Telegram",discover:"Discover features",feat_t:"Bot features",feat_s:"Everything you need in one place",f1:"The Holy Quran",f1d:"Read and listen to surahs, pick your reciter.",f2:"Daily azkar",f2d:"Morning, evening, sleep, waking and after-prayer azkar from Hisn al-Muslim.",f3:"Digital tasbih",f3d:"A counter saved on your device with daily and weekly stats.",f4:"Verse of the day",f4d:"A random verse with recitation.",f5:"Names of Allah",f5d:"The 99 names with meanings.",f6:"Qibla and prayer times",f6d:"By your location or city.",f7:"Quran khatma",f7d:"Track your progress surah by surah.",f8:"Islamic quiz",f8d:"Available inside the bot.",f9:"Stories of the prophets",f9d:"Available inside the bot.",soon:"soon",soon2:"soon",q_t:"The Holy Quran",q_s:"Read, listen and reflect",q_search:"Search a surah...",loading:"Loading...",a_t:"Azkar",a_s:"From Hisn al-Muslim - tap a dhikr to count repetitions",t_t:"Digital tasbih",t_s:"Your count is saved on this device only",reset:"Reset",today:"Today",week:"Last 7 days",total:"All time",m_t:"More from Sakina",m_s:"Live data from free APIs",another:"Another verse",pt:"Prayer times",show:"Show",qibla:"Qibla direction",qibla_h:"Tap the button to use your location.",locate:"Use my location",khatma:"Quran khatma",kh_h:"Mark a surah as read with the ✓ button in the Quran list.",ab_t:"About Sakina bot",ab_p:"Sakina is an Islamic project that spreads goodness and tranquility through a Telegram bot with azkar, the Quran, tasbih, prayer times and more.",ab_g:"Our goals",ab_1:"Make azkar and the Quran easy to reach at any time.",ab_2:"Encourage steady remembrance of God, simply.",ab_3:"A free service without annoying ads.",ab_w:"Welcome",ab_wp:"Welcome to Sakina. Let us begin our journey toward tranquility. Verily, in the remembrance of God hearts find rest.",faq_t:"FAQ",q1:"How do I start?",a1:"Tap \"Start on Telegram\", then press Start.",q2:"Is it free?",a2:"Yes, the bot and the site are free.",q3:"Does the site store my data?",a3:"Tasbih and khatma are saved only in your browser on your device and are never sent to a server.",q4:"Where do texts and recitations come from?",a4:"Free open APIs: Al-Quran Cloud, MP3Quran, Hisn al-Muslim and AlAdhan.",pr:"Privacy policy",prp:"This site collects no personal data and has no accounts. Your preferences (tasbih, azkar, khatma) stay in your browser. If you ask for your location for the Qibla, it is used on your device to compute the direction and is not stored. The bot itself is subject to Telegram's policy.",tm:"Terms of use",tmp:"The site and the bot are free for personal use. We try to keep content from open sources accurate but cannot guarantee availability. Please refer to scholars for religious rulings.",c_t:"Contact us",c_s:"Always here to help",c_bot:"The bot",c_ch:"Channel",c_dev:"Developer",tag:"Sakina.. a remembrance that calms your heart."}
+};
+let lang = load('lang','ar');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+function load(k,d){try{const v=localStorage.getItem('sk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem('sk_'+k,JSON.stringify(v))}catch(e){}}
+const t = k => (I18N[lang][k]||I18N.ar[k]||k);
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  $('#langBtn').textContent=lang==='ar'?'EN':'عربي';
+  if(window.surahsData)renderSurahs();
+}
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';save('lang',lang);applyLang()};
+
+/* روابط */
+$$('[data-bot]').forEach(a=>a.href=CONFIG.BOT_URL);
+$$('[data-ch]').forEach(a=>a.href=CONFIG.CHANNEL_URL);
+$$('[data-dev]').forEach(a=>a.href=CONFIG.DEV_URL);
+const handle=u=>'@'+u.split('/').pop();
+$('#botH').textContent=handle(CONFIG.BOT_URL);$('#chH').textContent=handle(CONFIG.CHANNEL_URL);$('#devH').textContent=handle(CONFIG.DEV_URL);
+$('#yr').textContent=new Date().getFullYear();
+
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+const fail=(el,retry)=>{el.innerHTML='<div class="msg err">تعذّر تحميل البيانات الآن. تأكد من الاتصال وحاول مرة أخرى.<br><button class="btn ghost sm" type="button" style="margin-top:10px">إعادة المحاولة</button></div>';el.querySelector('button').onclick=retry};
+
+/* ===== القرآن ===== */
+let reciters=[],khatma=new Set(load('khatma',[]));
+async function loadSurahs(){
+  const box=$('#surahs');
+  try{const d=await getJSON(API.quran+'/surah');window.surahsData=d.data;renderSurahs();updateKhatma()}catch(e){fail(box,loadSurahs)}
+}
+function renderSurahs(){
+  const q=$('#sq').value.trim(),box=$('#surahs');
+  const list=window.surahsData.filter(s=>!q||s.name.includes(q)||s.englishName.toLowerCase().includes(q.toLowerCase())||String(s.number)===q);
+  box.innerHTML='';
+  list.forEach(s=>{
+    const el=document.createElement('div');el.className='sur';
+    el.innerHTML='<div class="n">'+s.number+'</div><div class="t"><b></b><small></small></div><button class="ibtn" data-a="read" type="button" title="read">📖</button><button class="ibtn" data-a="play" type="button" title="play">▶</button><button class="ibtn" data-a="kh" type="button" title="khatma">'+(khatma.has(s.number)?'✓':'○')+'</button>';
+    el.querySelector('b').textContent=s.name;
+    el.querySelector('small').textContent=(lang==='ar'?(s.revelationType==='Meccan'?'مكية':'مدنية')+' · '+s.numberOfAyahs+' آية':s.englishName+' · '+s.numberOfAyahs+' verses');
+    el.querySelector('[data-a=read]').onclick=()=>readSurah(s);
+    el.querySelector('[data-a=play]').onclick=()=>playSurah(s);
+    el.querySelector('[data-a=kh]').onclick=e=>{khatma.has(s.number)?khatma.delete(s.number):khatma.add(s.number);save('khatma',[...khatma]);e.target.textContent=khatma.has(s.number)?'✓':'○';updateKhatma()};
+    box.appendChild(el);
+  });
+  if(!list.length)box.innerHTML='<div class="msg">—</div>';
+}
+$('#sq').oninput=()=>window.surahsData&&renderSurahs();
+function updateKhatma(){
+  const n=khatma.size;$('#khBar').style.width=(n/114*100)+'%';
+  $('#khTx').textContent=lang==='ar'?`قرأت ${n} من 114 سورة`:`${n} of 114 surahs read`;
+}
+$('#khRst').onclick=()=>{if($('#khRst').dataset.c){khatma.clear();save('khatma',[]);delete $('#khRst').dataset.c;$('#khRst').textContent=t('reset');window.surahsData&&renderSurahs();updateKhatma()}else{$('#khRst').dataset.c=1;$('#khRst').textContent='✓?';setTimeout(()=>{delete $('#khRst').dataset.c;$('#khRst').textContent=t('reset')},3000)}};
+
+async function loadReciters(){
+  const sel=$('#reciter');
+  try{
+    const d=await getJSON(API.reciters);
+    reciters=[];
+    d.reciters.forEach(r=>{const m=r.moshaf.find(x=>x.rewaya_id===1)||r.moshaf[0];if(m)reciters.push({name:r.name,server:m.server,list:m.surah_list.split(',').map(Number)})});
+    sel.innerHTML='';
+    reciters.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
+    const def=reciters.findIndex(r=>r.name.includes(CONFIG.DEFAULT_RECITER_NAME));
+    sel.value=load('reciter',def>=0?def:0);if(sel.value==='')sel.value=0;
+  }catch(e){sel.innerHTML='<option>—</option>'}
+}
+$('#reciter').onchange=e=>save('reciter',+e.target.value);
+function playSurah(s){
+  const r=reciters[$('#reciter').value];
+  if(!r){alert('تعذّر تحميل قائمة القرّاء');return}
+  if(!r.list.includes(s.number)){$('#np').textContent='هذه السورة غير متوفرة لهذا القارئ، اختر قارئاً آخر.';$('#player').classList.add('on');$('#aud').removeAttribute('src');return}
+  $('#player').classList.add('on');
+  $('#np').textContent=s.name+' - '+r.name;
+  const a=$('#aud');a.src=r.server+String(s.number).padStart(3,'0')+'.mp3';a.play().catch(()=>{});
+}
+async function readSurah(s){
+  $('#modal').classList.add('on');$('#mTitle').textContent=s.name;
+  const b=$('#mBody');b.innerHTML='<div class="msg">'+t('loading')+'</div>';
+  try{
+    const eds=lang==='en'?'quran-uthmani,en.sahih':'quran-uthmani';
+    const d=await getJSON(API.quran+'/surah/'+s.number+'/editions/'+eds);
+    const ar=d.data[0].ayahs,en=d.data[1]&&d.data[1].ayahs;
+    b.innerHTML='';
+    ar.forEach((a,i)=>{const el=document.createElement('div');el.className='vs';el.innerHTML='<span class="no"></span><div><p></p>'+(en?'<div class="en"></div>':'')+'</div>';el.querySelector('.no').textContent=a.numberInSurah;el.querySelector('p').textContent=a.text;if(en)el.querySelector('.en').textContent=en[i].text;b.appendChild(el)});
+  }catch(e){fail(b,()=>readSurah(s))}
+}
+$('#mClose').onclick=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+
+/* ===== الأذكار ===== */
+const AZ=[[27,'الصباح والمساء','Morning & evening'],[28,'النوم','Sleep'],[1,'الاستيقاظ','Waking'],[25,'بعد الصلاة','After prayer'],[15,'الأذان','Adhan']];
+const azCache={};let azId=27,azCount=load('azc'+new Date().toDateString(),{});
+function azTabs(){
+  const box=$('#aTabs');box.innerHTML='';
+  AZ.forEach(([id,ar,en])=>{const b=document.createElement('button');b.type='button';b.className='tab'+(id===azId?' on':'');b.textContent=lang==='ar'?ar:en;b.onclick=()=>{azId=id;azTabs();loadAzkar()};box.appendChild(b)});
+}
+async function loadAzkar(){
+  const box=$('#aBody');box.innerHTML='<div class="msg">'+t('loading')+'</div>';
+  try{
+    if(!azCache[azId]){const d=await getJSON(API.hisn+azId+'.json');azCache[azId]=Object.values(d)[0]}
+    box.innerHTML='';
+    azCache[azId].forEach((z,i)=>{
+      const rep=Math.max(1,+z.REPEAT||1),key=azId+'_'+i;
+      const el=document.createElement('div');el.className='zikr';
+      el.innerHTML='<div class="tx"></div><div class="ft"><button class="btn ghost sm" type="button"></button><span class="cnt"></span></div>';
+      el.querySelector('.tx').textContent=(z.ARABIC_TEXT||'').replace(/\s+/g,' ').trim();
+      const btn=el.querySelector('button'),cnt=el.querySelector('.cnt');
+      const paint=()=>{const c=azCount[key]||0;cnt.textContent=Math.min(c,rep)+' / '+rep;btn.textContent=c>=rep?'✓':(lang==='ar'?'عدّ':'Count');el.classList.toggle('done',c>=rep)};
+      btn.onclick=()=>{azCount[key]=Math.min((azCount[key]||0)+1,rep);save('azc'+new Date().toDateString(),azCount);paint()};
+      paint();box.appendChild(el);
+    });
+  }catch(e){fail(box,loadAzkar)}
+}
+
+/* ===== السبحة ===== */
+const PHRASES=[['سبحان الله','SubhanAllah'],['الحمد لله','Alhamdulillah'],['الله أكبر','Allahu Akbar'],['لا إله إلا الله','La ilaha illa Allah'],['أستغفر الله','Astaghfirullah'],['اللهم صل على محمد','Salawat']];
+let tas=load('tas',{cur:0,phrase:0,goal:33,days:{},total:0});
+const dk=d=>d.toISOString().slice(0,10);
+function tasPaint(){
+  $('#cur').textContent=tas.cur;$('#phr').textContent=PHRASES[tas.phrase][0];
+  $('#ring').style.setProperty('--p',Math.min(100,tas.cur/tas.goal*100));
+  const today=tas.days[dk(new Date())]||0;let w=0;
+  for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);w+=tas.days[dk(d)]||0}
+  $('#sToday').textContent=today;$('#sWeek').textContent=w;$('#sTotal').textContent=tas.total;
+}
+function tasTap(){
+  tas.cur++;tas.total++;const k=dk(new Date());tas.days[k]=(tas.days[k]||0)+1;
+  if(tas.cur>=tas.goal){if(navigator.vibrate)navigator.vibrate(200);tas.cur=0}
+  else if(navigator.vibrate)navigator.vibrate(15);
+  save('tas',tas);tasPaint();
+}
+function tasInit(){
+  const s=$('#phrase');PHRASES.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];s.appendChild(o)});
+  s.value=tas.phrase;$('#goal').value=tas.goal;
+  s.onchange=()=>{tas.phrase=+s.value;tas.cur=0;save('tas',tas);tasPaint()};
+  $('#goal').onchange=e=>{tas.goal=Math.max(1,+e.target.value||33);tas.cur=0;save('tas',tas);tasPaint()};
+  $('#ring').onclick=tasTap;$('#ring').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tasTap()}};
+  $('#rst').onclick=()=>{tas.cur=0;save('tas',tas);tasPaint()};
+  tasPaint();
+}
+
+/* ===== آية اليوم ===== */
+async function loadAyah(){
+  const box=$('#ayahBox');box.innerHTML='<div class="msg">'+t('loading')+'</div>';
+  try{
+    const d=await getJSON(API.quran+'/ayah/random/editions/quran-uthmani,ar.alafasy');
+    const a=d.data[0],au=d.data[1];
+    box.innerHTML='<div class="ayah"></div><div class="ref"></div><audio controls style="width:100%;margin-top:10px"></audio>';
+    box.querySelector('.ayah').textContent=a.text;
+    box.querySelector('.ref').textContent='﴿ '+a.surah.name+' - '+a.numberInSurah+' ﴾';
+    box.querySelector('audio').src=au.audio;
+  }catch(e){fail(box,loadAyah)}
+}
+$('#newAyah').onclick=loadAyah;
+
+/* ===== أسماء الله ===== */
+async function loadNames(){
+  const box=$('#names');
+  try{
+    const d=await getJSON(API.aladhan+'/asmaAlHusna');box.innerHTML='';
+    d.data.forEach(n=>{const el=document.createElement('div');el.className='nm1';el.innerHTML='<b></b><small></small>';el.querySelector('b').textContent=n.name;el.querySelector('small').textContent=n.transliteration+' · '+n.en.meaning;box.appendChild(el)});
+  }catch(e){fail(box,loadNames)}
+}
+
+/* ===== المواقيت ===== */
+const PN={Fajr:['الفجر','Fajr'],Sunrise:['الشروق','Sunrise'],Dhuhr:['الظهر','Dhuhr'],Asr:['العصر','Asr'],Maghrib:['المغرب','Maghrib'],Isha:['العشاء','Isha']};
+async function loadTimes(){
+  const box=$('#times');box.innerHTML='<div class="msg">'+t('loading')+'</div>';$('#hijri').textContent='';
+  try{
+    const c=encodeURIComponent($('#city').value.trim()),k=encodeURIComponent($('#country').value.trim());
+    const d=await getJSON(API.aladhan+'/timingsByCity?city='+c+'&country='+k+'&method=5');
+    box.innerHTML='';
+    Object.keys(PN).forEach(p=>{const el=document.createElement('div');el.className='time';el.innerHTML='<span></span><b></b>';el.querySelector('span').textContent=PN[p][lang==='ar'?0:1];el.querySelector('b').textContent=d.data.timings[p];box.appendChild(el)});
+    const h=d.data.date.hijri;$('#hijri').textContent=h.day+' '+(lang==='ar'?h.month.ar:h.month.en)+' '+h.year+' هـ · '+d.data.date.readable;
+  }catch(e){box.innerHTML='<div class="msg err">لم نجد هذه المدينة أو الخدمة غير متاحة الآن.</div>'}
+}
+$('#goTimes').onclick=loadTimes;
+
+/* ===== القبلة ===== */
+$('#goQibla').onclick=()=>{
+  const tx=$('#qiblaTx');
+  if(!navigator.geolocation){tx.textContent='المتصفح لا يدعم تحديد الموقع.';return}
+  tx.textContent=t('loading');
+  navigator.geolocation.getCurrentPosition(async p=>{
+    try{
+      const d=await getJSON(API.aladhan+'/qibla/'+p.coords.latitude.toFixed(4)+'/'+p.coords.longitude.toFixed(4));
+      const deg=d.data.direction;$('#needle').style.transform='rotate('+deg+'deg)';
+      tx.textContent=(lang==='ar'?'القبلة ':'Qibla ')+Math.round(deg)+'° '+(lang==='ar'?'من الشمال (N) في اتجاه عقارب الساعة':'clockwise from north (N)');
+    }catch(e){tx.textContent='تعذّر حساب الاتجاه الآن.'}
+  },()=>{tx.textContent='لم يتم السماح بالوصول للموقع.'},{timeout:15000});
+};
+
+/* ===== حركة الظهور ===== */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
+$$('.reveal').forEach(e=>io?io.observe(e):e.classList.add('in'));
+
+applyLang();tasInit();azTabs();
+loadSurahs();loadReciters();loadAzkar();loadAyah();loadNames();loadTimes();
+</script>
+</body>
+</html>
